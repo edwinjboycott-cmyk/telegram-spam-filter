@@ -1,0 +1,27 @@
+[Unit]
+Description=Telegram spam filter (removes spam DMs from strangers)
+# network-online.target does nothing for user services; ExecStartPre waits for Telegram instead.
+# Never give up restarting (crash loops are reported by on-stop.sh instead).
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/telegram-spam-filter
+ExecStartPre=%h/telegram-spam-filter/bin/wait-for-network.sh
+ExecStart=%h/telegram-spam-filter/venv/bin/python -m spamfilter.main
+ExecStopPost=%h/telegram-spam-filter/bin/on-stop.sh
+TimeoutStartSec=330
+# Restart on crashes with backoff: 15 s, growing to at most 5 min between tries.
+Restart=on-failure
+RestartSec=15
+RestartSteps=6
+RestartMaxDelaySec=300
+# Exit 3 = logged out of Telegram: main.py already alerted the owner; stop, don't loop.
+SuccessExitStatus=3
+RestartPreventExitStatus=3
+UMask=0077
+# Optional: where crash/logout alerts go (command reading the text on stdin).
+#Environment=SPAMFILTER_ALERT_CMD=notify-send "Spam filter"
+
+[Install]
+WantedBy=default.target

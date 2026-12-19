@@ -1,0 +1,235 @@
+# Telegram spam filter settings. Starts in dry_run: true (logs only) - flip it once you trust it.
+# They are re-read for every message and every sweep,
+# so edits take effect without a restart (a restart doesn't hurt:
+#   systemctl --user restart telegram-spam-filter)
+
+# true = only write to logs/actions.log what it WOULD do. Nothing is deleted.
+# false = really report, block and delete spam chats.
+dry_run: true
+
+# A message is spam when its total score is at least this.
+threshold: 5
+
+# Only judge chats that are brand new: at most this many messages in total.
+max_messages_in_chat: 3
+
+# Re-check recent chats every this many minutes (and right after a restart).
+sweep_minutes: 30
+sweep_dialogs: 200
+
+# Points for each sign of spam.
+weights:
+  random_name: 3          # name looks like gibberish, e.g. "Qx7vTr Pz9Kw"
+  phrase: 2               # each generic opener phrase found
+  phrase_cap: 4           # most points phrases can add
+  emoji: 1                # each decorative emoji found
+  emoji_cap: 2            # most points emojis can add
+  mid_emoji: 1            # each emoji dropped mid-sentence, e.g. "You're 😍 not just 😍 good-looking"
+  mid_emoji_cap: 2        # most points mid-sentence emojis can add
+  random_text: 3          # whole message is keyboard junk, e.g. "]p1🤽5k7^-"
+  short_opener: 1         # greeting phrase in a short message (<= short_opener_words words)
+  no_username: 1          # sender has no @username
+  no_photo: 1             # sender has no profile photo
+  first_message: 1        # this is the first message in the chat
+  # Added after "Hello", "Salutations! Doing 😁 okay?" and "Hello, Are you Kevin" slipped through.
+  bare_greeting: 3        # whole message is only a greeting, e.g. "Hello" / "Hi!" (bare "Hi" openers kept slipping through at 4)
+  wrong_person: 2         # "Are you Kevin?" / "Is this Brian?" (wrong-number scam opener)
+  fancy_name: 2           # name in fancy script letters, e.g. "𝓢𝓾𝓷𝓷𝔂 𝓡𝓸𝓼𝓮"
+
+# Words that make up a greeting-only message (bare_greeting), up to 3 words.
+greeting_words: [hi, hii, hiii, hello, helloo, hey, heyy, heya, hallo, hola, greetings, salutations, yo, good, morning, afternoon, evening, dear, there]
+
+phrases:
+  - howdy
+  - happy to see you
+  - nice to see you
+  - glad to see you
+  - convenient time
+  - good time to talk
+  - quick message
+  - a message from me
+  - hello dear
+  - hi dear
+  - hey dear
+  - how are you
+  - how are you doing
+  - how is your day
+  - how's your day
+  - nice to meet you
+  - are you there
+  - is this a good time
+  - may i know you
+  - can we be friends
+  - long time no see
+  - i got your number
+  # Added after "Thought I'd drop a line and connect" and "Sup! What's going on?" slipped through.
+  - sup
+  - wassup
+  - what's up
+  - whats up
+  - what's going on
+  - whats going on
+  - how's it going
+  - how have you been
+  - hey there
+  - hi there
+  - hello there
+  - drop a line
+  - drop you a line
+  - thought i'd
+  - and connect
+  - to connect
+  - get to know you
+  - hope you're well
+  - hope you are well
+  - hope you're doing well
+  - hope this message finds you
+  - are you free
+  - remember me
+  - free to meet
+  - want to meet
+  - meet up
+  - wanna meet
+  - are you single
+  - lonely
+  - dial your phone
+  - dial your number
+  - call you
+  - can i call
+  - can i dial
+  - just wondering
+  # More openers
+  - salutations
+  - greetings
+  - doing okay
+  - doing ok
+  - you okay
+  - are you ok
+  - are you okay
+  # Added after "Just a note from me. 🪴 Is everything going well?", saved-contacts /
+  # stock-market, filtered-calls and liked-profiles openers slipped through.
+  - just a note
+  - a note from me
+  - a quick note
+  - a short note
+  - just checking in
+  - checking in
+  - is everything ok
+  - is everything okay
+  - everything going well
+  - is everything well
+  - how's everything
+  - how is everything
+  - all going well
+  - a welcoming greeting
+  - can i ask you something
+  - can i ask you a question
+  - noticed your number
+  - found your number
+  - your number in my
+  - saved contacts
+  - in my contacts
+  - did we discuss
+  - did we talk
+  - have we met
+  - stock market
+  - crypto
+  - bitcoin
+  - investment
+  - forex
+  - each other's profiles
+  - like each other
+  - my contact
+  - your contact
+  - repeated calls
+  - calls get filtered
+
+  # Added after "I have a feeling we'd get into trouble together."
+  # slipped through at 2: flirty / romance-scam openers with no greeting or emoji.
+  - i have a feeling
+  - a feeling we
+  - get into trouble
+  - trouble together
+  - we'd get along
+  - we would get along
+  - get along well
+  - you and me
+  - you and i
+  - we should talk
+  - we should meet
+  - we should get
+  - your smile
+  - your profile
+  - your photo
+  - your pictures
+  - you seem nice
+  - you look nice
+  - you're cute
+  - you are cute
+  - so cute
+  - handsome
+  - gorgeous
+  - beautiful
+  - sweetheart
+  - darling
+  - babe
+  - my type
+  - chemistry
+  - vibe
+  - vibes
+  - looking for someone
+  - looking for a friend
+  - new friend
+  - be friends
+  - make friends
+  - flirt
+  - naughty
+  - kiss
+  - miss you
+  - thinking of you
+  - thinking about you
+  - destiny
+  - fate
+
+  # Added after "Would you mind if I ask how old you are?" got through at 2.
+  - mind if i ask
+  - would you mind if
+  - may i ask
+  - how old are you
+  - how old you are
+  - your age
+  - where are you from
+  - where do you live
+  - what do you do for a living
+  - what do you do for work
+  - are you married
+  - what's your name
+  - whats your name
+  - can i know your name
+  - can we chat
+  - can we talk
+  - nice profile
+  - you seem interesting
+
+  # Added after "You're 😍 not just 😍 good-looking. Your discipline
+  # makes you look very calm." got through at 3: compliment openers.
+  - good looking
+  - makes you look
+  - you look very
+  - you look so
+  - you look amazing
+  - you look great
+  - attractive
+  - your discipline
+  - your energy
+  - your personality
+  - caught my eye
+  - caught my attention
+
+short_opener_words: 10
+
+emojis: ["✨", "😊", "🌈", "💕", "🌸", "💖", "💗", "🌹", "🥰", "😘", "💐", "🌺", "🌷", "❤️", "❤", "☺️", "☺", "🤗", "💫", "⭐", "🌟", "💞", "💓", "🙂", "😍", "👋", "😁", "😀", "😃", "😄", "😉", "🌼", "🦋", "🍀", "🌻", "😬", "😏", "🔥", "💋", "💁"]
+
+# Where to send "spam removed" notes: "saved_messages" (your own Saved Messages chat),
+# a shell command that reads the text on stdin (e.g. "notify-send Spam"), or "none".
+notify: saved_messages

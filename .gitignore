@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.session
+*.session-journal
+.login-state.json
+logs/
+secrets/
+*.secret
+.pytest_cache/
